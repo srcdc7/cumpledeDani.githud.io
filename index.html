@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sorpresa para Dani 🎉</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+    <style>
+        /* ========================================
+           VARIABLES DE COLOR - PERSONALIZA AQUÍ
+           ======================================== */
+        :root {
+            /* Colores principales - Tema Rosa Cálido y Púrpura Original */
+            --color-primary: #FF6B9D; /* Warm Pink */
+            --color-secondary: #C44569; /* Mauve/Purple */
+            --color-accent-pink: #FFC6C7; /* Light Pink */
+            --color-accent-pink-light: #FFC6C7; /* Light Pink */
+            --color-background: #FFF5F7; /* Very light pink, almost white */
+            --color-text: #2C3E50; /* Dark blue-gray */
+            --color-white: #FFFFFF;
+            --color-gold: #FFD700; /* Gold accent */
+            
+            /* Espaciado y fuentes */
+            --font-primary: 'Arial', sans-serif;
+            --font-cursive: 'Playfair Display', cursive;
+            --transition-speed: 0.3s;
+        }
+
+        /* Sin fuentes personalizadas - usando fuentes estándar del sistema */
+
+        /* ========================================
+           ESTILOS BASE
+           ======================================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-primary);
+            background: linear-gradient(135deg, var(--color-background) 0%, var(--color-accent-pink-light) 100%);
+            color: var(--color-text);
+            overflow-x: hidden;
+            min-height: 100vh;
+            position: relative;
+        }
+
+        /* ========================================
+           ANIMACIONES
+           ======================================== */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0px) rotate(0deg);
+            }
+            50% {
+                transform: translateY(-20px) rotate(5deg);
+            }
+        }
+
+        @keyframes balloon-rise {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        @keyframes sparkle {
+            0%, 100% {
+                opacity: 0;
+                transform: scale(0);
+            }
+            50% {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        @keyframes confetti-fall {
+            0% {
+                transform: translateY(-100vh) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(100vh) rotate(720deg);
+                opacity: 0;
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+        }
+
+        /* ========================================
+           CONTENEDOR PRINCIPAL
+           ======================================== */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* ========================================
+           PÁGINA DE CUENTA REGRESIVA
+           ======================================== */
+        #countdown-page {
+            text-align: center;
+            animation: fadeIn 1s ease-out;
+        }
+
+        .countdown-header {
+            margin-bottom: 40px;
+        }
+
+        .countdown-header h1 {
+            font-size: 3rem;
+            color: var(--color-secondary);
+            margin-bottom: 20px;
+            animation: float 3s ease-in-out infinite;
+            font-family: var(--font-cursive);
+        }
+
+        .countdown-header .name {
+            color: var(--color-primary);
+            font-size: 4rem;
+            font-weight: bold;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+            font-family: var(--font-cursive);
+            font-style: normal;
+        }
+
+        .countdown-message {
+            font-size: 1.5rem;
+            color: var(--color-text);
+            margin-bottom: 40px;
+            font-style: italic;
+        }
+
+        .countdown-timer {
+            display: flex;
+            gap: 30px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin: 40px 0;
+        }
+
+        .time-unit {
+            background: var(--color-white);
+            border-radius: 20px;
+            padding: 30px;
+            min-width: 150px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: transform var(--transition-speed);
+        }
+
+        .time-unit:hover {
+            transform: translateY(-10px);
+        }
+
+        .time-value {
+            font-size: 4rem;
+            font-weight: bold;
+            color: var(--color-primary);
+            display: block;
+            line-height: 1;
+        }
+
+        .time-label {
+            font-size: 1rem;
+            color: var(--color-text);
+            margin-top: 10px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        /* ========================================
+           PÁGINA DE CUMPLEAÑOS
+           ======================================== */
+        #birthday-page {
+            text-align: center;
+            width: 100%;
+            animation: fadeIn 1s ease-out;
+        }
+
+        .birthday-header {
+            margin-bottom: 40px;
+        }
+
+        .birthday-header h1 {
+            font-size: 3.5rem;
+            color: var(--color-primary);
+            margin-bottom: 20px;
+            animation: pulse 2s ease-in-out infinite;
+            font-family: var(--font-cursive);
+        }
+
+        /* ========================================
+           SLIDESHOW
+           ======================================== */
+        .slideshow-container {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            background: var(--color-white);
+            border-radius: 30px;
+            padding: 60px 40px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+        }
+
+        .slide {
+            display: none;
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        .slide.active {
+            display: block;
+        }
+
+        .slide-icon {
+            font-size: 6rem;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .slide-title {
+            font-size: 2.5rem;
+            color: var(--color-secondary);
+            margin-bottom: 20px;
+            line-height: 1.4;
+            font-family: var(--font-primary);
+        }
+
+        /* Apply cursive font only to 'Dani' name */
+        .dani-name {
+            font-family: var(--font-cursive);
+            font-style: italic;
+        }
+
+        /* INSTRUCCIONES PARA AGREGAR IMÁGENES:
+           Descomentar y usar esta clase para agregar imágenes a tus slides:
+           <img src="tu-imagen.jpg" alt="Descripción" class="slide-image">
+        */
+        .slide-image {
+            max-width: 100%;
+            border-radius: 15px;
+            margin: 20px 0;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        .slide-text {
+            font-size: 1.2rem;
+            color: var(--color-text);
+            line-height: 1.6;
+        }
+
+        /* Navegación del slideshow */
+        .slide-nav {
+            margin-top: 30px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .nav-button {
+            background: var(--color-primary);
+            color: var(--color-white);
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.1rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all var(--transition-speed);
+            font-weight: bold;
+        }
+
+        .nav-button:hover {
+            background: var(--color-secondary);
+            transform: scale(1.05);
+        }
+
+        .slide-indicator {
+            font-size: 1rem;
+            color: var(--color-text);
+            min-width: 80px;
+        }
+
+        /* Control de música */
+        .music-control {
+            margin-top: 30px;
+        }
+
+        .music-button {
+            background: var(--color-accent-pink-light);
+            color: var(--color-primary);
+            border: 2px solid var(--color-accent-pink);
+            padding: 12px 25px;
+            font-size: 1rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all var(--transition-speed);
+            font-weight: bold;
+        }
+
+        .music-button:hover {
+            background: var(--color-accent-pink);
+            color: var(--color-white);
+        }
+
+        /* ========================================
+           EFECTOS DE FONDO CON EMOJIS PERSONALIZADOS
+           ======================================== */
+        .bg-emoji {
+            position: fixed;
+            z-index: 0;
+            pointer-events: none;
+            will-change: transform, opacity;
+            user-select: none;
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.10));
+        }
+
+        /* ========================================
+           RESPONSIVE DESIGN
+           ======================================== */
+        @media (max-width: 768px) {
+            .countdown-header h1 {
+                font-size: 2rem;
+            }
+
+            .countdown-header .name {
+                font-size: 2.5rem;
+            }
+
+            .countdown-message {
+                font-size: 1.2rem;
+            }
+
+            .time-unit {
+                min-width: 120px;
+                padding: 20px;
+            }
+
+            .time-value {
+                font-size: 3rem;
+            }
+
+            .birthday-header h1 {
+                font-size: 2.5rem;
+            }
+
+            .slide-icon {
+                font-size: 4rem;
+            }
+
+            .slide-title {
+                font-size: 1.8rem;
+            }
+
+            .slideshow-container {
+                padding: 40px 20px;
+            }
+
+            .nav-button {
+                padding: 12px 20px;
+                font-size: 1rem;
+            }
+        }
+
+        /* Ocultar elementos */
+        .hidden {
+            display: none !important;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- ========================================
+             PÁGINA DE CUENTA REGRESIVA
+             ======================================== -->
+        <div id="countdown-page" class="hidden">
+            <div class="countdown-header">
+                <h1>Algo especial para</h1>
+                <div class="name"><span class="dani-name">Dani</span></div>
+            </div>
+            <p class="countdown-message">Tu sorpresa se revelará el 12 de noviembre ✨</p>
+            
+            <div class="countdown-timer">
+                <div class="time-unit">
+                    <span class="time-value" id="days">00</span>
+                    <span class="time-label">Días</span>
+                </div>
+                <div class="time-unit">
+                    <span class="time-value" id="hours">00</span>
+                    <span class="time-label">Horas</span>
+                </div>
+                <div class="time-unit">
+                    <span class="time-value" id="minutes">00</span>
+                    <span class="time-label">Minutos</span>
+                </div>
+                <div class="time-unit">
+                    <span class="time-value" id="seconds">00</span>
+                    <span class="time-label">Segundos</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- ========================================
+             PÁGINA DE CUMPLEAÑOS
+             ======================================== -->
+        <div id="birthday-page" class="hidden">
+            <div class="birthday-header">
+                <h1>🎉 ¡Feliz Cumpleaños <span class="dani-name">Dani</span>! 🎉</h1>
+            </div>
+
+            <div class="slideshow-container">
+                <!-- SLIDE 1 -->
+                <div class="slide active">
+                    <span class="slide-icon">🎉</span>
+                    <h2 class="slide-title">¡Feliz Cumpleaños <span class="dani-name">Dani</span>!</h2>
+                    <p class="slide-text">Hoy celebramos tu día especial con mucho cariño</p>
+                    <!-- Para agregar imagen: <img src="imagen1.jpg" alt="" class="slide-image"> -->
+                </div>
+
+                <!-- SLIDE 2 -->
+                <div class="slide">
+                    <span class="slide-icon">✨</span>
+                    <h2 class="slide-title">Hoy es tu día especial</h2>
+                    <p class="slide-text">Un día para celebrar la persona maravillosa que eres</p>
+                    <!-- Para agregar imagen: <img src="imagen2.jpg" alt="" class="slide-image"> -->
+                </div>
+
+                <!-- SLIDE 3 -->
+                <div class="slide">
+                    <span class="slide-icon">💖</span>
+                    <h2 class="slide-title">Gracias por ser una amiga increíble</h2>
+                    <p class="slide-text">Tu amistad es un regalo que valoro cada día</p>
+                    <!-- Para agregar imagen: <img src="imagen3.jpg" alt="" class="slide-image"> -->
+                </div>
+
+                <!-- SLIDE 4 -->
+                <div class="slide">
+                    <span class="slide-icon">🌟</span>
+                    <h2 class="slide-title">Que todos tus deseos se hagan realidad</h2>
+                    <p class="slide-text">Mereces todo lo mejor que la vida tiene para ofrecer</p>
+                    <!-- Para agregar imagen: <img src="imagen4.jpg" alt="" class="slide-image"> -->
+                </div>
+
+                <!-- SLIDE 5 -->
+                <div class="slide">
+                    <span class="slide-icon">🎂</span>
+                    <h2 class="slide-title">¡Celebremos juntos este día!</h2>
+                    <p class="slide-text">Que este año esté lleno de alegría, amor y éxitos</p>
+                    <!-- Para agregar imagen: <img src="imagen5.jpg" alt="" class="slide-image"> -->
+                </div>
+
+                <!-- INSTRUCCIONES PARA AGREGAR MÁS SLIDES:
+                     Copia y pega este bloque para agregar más slides:
+                     
+                     <div class="slide">
+                         <span class="slide-icon">🎈</span>
+                         <h2 class="slide-title">Tu mensaje aquí</h2>
+                         <p class="slide-text">Tu texto aquí</p>
+                         <img src="tu-imagen.jpg" alt="" class="slide-image">
+                     </div>
+                -->
+
+                <div class="slide-nav">
+                    <button class="nav-button" onclick="changeSlide(-1)">← Anterior</button>
+                    <span class="slide-indicator"><span id="current-slide">1</span> / <span id="total-slides">5</span></span>
+                    <button class="nav-button" onclick="changeSlide(1)">Siguiente →</button>
+                </div>
+
+                <div class="music-control">
+                    <button class="music-button" onclick="toggleMusic()" id="music-btn">🎵 Reproducir Música</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Audio (opcional - reemplaza con tu canción favorita) -->
+    <audio id="birthday-music" loop>
+        <!-- Agrega tu archivo de música aquí:
+        <source src="happy-birthday.mp3" type="audio/mpeg">
+        -->
+    </audio>
+
+    <script>
+        // ========================================
+        // CONFIGURACIÓN
+        // ========================================
+        const TARGET_DATE = new Date('2025-11-12T00:00:00').getTime();
+        let currentSlideIndex = 0;
+        let autoSlideInterval = null;
+        let musicPlaying = false;
+
+        // ========================================
+        // FUNCIÓN PRINCIPAL DE INICIALIZACIÓN
+        // ========================================
+        function init() {
+            checkDate();
+            
+            // Actualizar cada segundo
+            setInterval(checkDate, 1000);
+            
+            // Crear efectos de fondo
+            createBackgroundEffects();
+            
+            // Actualizar contador de slides
+            updateSlideCounter();
+        }
+
+        // ========================================
+        // VERIFICAR FECHA Y MOSTRAR PÁGINA CORRECTA
+        // ========================================
+        function checkDate() {
+            const now = new Date().getTime();
+            const distance = TARGET_DATE - now;
+
+            if (distance <= 0) {
+                // Mostrar página de cumpleaños
+                showBirthdayPage();
+            } else {
+                // Mostrar cuenta regresiva
+                showCountdownPage();
+                updateCountdown(distance);
+            }
+        }
+
+        // ========================================
+        // ACTUALIZAR CUENTA REGRESIVA
+        // ========================================
+        function updateCountdown(distance) {
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            document.getElementById('days').textContent = String(days).padStart(2, '0');
+            document.getElementById('hours').textContent = String(hours).padStart(2, '0');
+            document.getElementById('minutes').textContent = String(minutes).padStart(2, '0');
+            document.getElementById('seconds').textContent = String(seconds).padStart(2, '0');
+        }
+
+        // ========================================
+        // MOSTRAR PÁGINA DE CUENTA REGRESIVA
+        // ========================================
+        function showCountdownPage() {
+            document.getElementById('countdown-page').classList.remove('hidden');
+            document.getElementById('birthday-page').classList.add('hidden');
+            
+            // Detener slideshow automático si está activo
+            if (autoSlideInterval) {
+                clearInterval(autoSlideInterval);
+                autoSlideInterval = null;
+            }
+        }
+
+        // ========================================
+        // MOSTRAR PÁGINA DE CUMPLEAÑOS
+        // ========================================
+        function showBirthdayPage() {
+            document.getElementById('countdown-page').classList.add('hidden');
+            document.getElementById('birthday-page').classList.remove('hidden');
+            
+            // Iniciar slideshow automático (cada 5 segundos)
+            if (!autoSlideInterval) {
+                autoSlideInterval = setInterval(() => {
+                    changeSlide(1);
+                }, 5000);
+            }
+            
+            // Agregar más efectos de celebración
+            createCelebrationEffects();
+        }
+
+        // ========================================
+        // CONTROL DEL SLIDESHOW
+        // ========================================
+        function changeSlide(direction) {
+            const slides = document.querySelectorAll('.slide');
+            slides[currentSlideIndex].classList.remove('active');
+            
+            currentSlideIndex += direction;
+            
+            // Loop circular
+            if (currentSlideIndex >= slides.length) {
+                currentSlideIndex = 0;
+            } else if (currentSlideIndex < 0) {
+                currentSlideIndex = slides.length - 1;
+            }
+            
+            slides[currentSlideIndex].classList.add('active');
+            updateSlideCounter();
+        }
+
+        function updateSlideCounter() {
+            const slides = document.querySelectorAll('.slide');
+            document.getElementById('current-slide').textContent = currentSlideIndex + 1;
+            document.getElementById('total-slides').textContent = slides.length;
+        }
+
+        // ========================================
+        // CONTROL DE MÚSICA
+        // ========================================
+        function toggleMusic() {
+            const music = document.getElementById('birthday-music');
+            const btn = document.getElementById('music-btn');
+            
+            if (music.src && music.src !== window.location.href) {
+                if (musicPlaying) {
+                    music.pause();
+                    btn.textContent = '🎵 Reproducir Música';
+                    musicPlaying = false;
+                } else {
+                    music.play();
+                    btn.textContent = '⏸️ Pausar Música';
+                    musicPlaying = true;
+                }
+            } else {
+                alert('Agrega un archivo de música en el código para habilitar esta función');
+            }
+        }
+
+        // ========================================
+        // EFECTOS DE FONDO
+        // ========================================
+        // FONDO ANIMADO DE EMOJIS PERSONALIZADOS
+        const BG_EMOJIS = ['🤣', '🎈', '🎁', '🥳'];
+        let backgroundEmojis = [];
+
+        function createBackgroundEffects() {
+            const n = Math.max(14, Math.floor(window.innerWidth / 60));
+            for (let i = 0; i < n; i++) {
+                createFloatingEmoji(i);
+            }
+        }
+
+        function createFloatingEmoji(idx) {
+            const emoji = document.createElement('div');
+            emoji.className = 'bg-emoji';
+            emoji.textContent = BG_EMOJIS[Math.floor(Math.random() * BG_EMOJIS.length)];
+            
+            // Tamaño aleatorio
+            const size = 30 + Math.random() * 40;
+            emoji.style.fontSize = size + 'px';
+            
+            // Posición horizontal aleatoria
+            const leftPos = Math.random() * 100;
+            emoji.style.left = leftPos + '%';
+            
+            // Empezar desde abajo de la pantalla
+            emoji.style.bottom = '-100px';
+            emoji.style.position = 'fixed';
+            
+            // Opacidad
+            emoji.style.opacity = 0.6 + Math.random() * 0.3;
+            
+            // Velocidad variable para crear profundidad (8-20 segundos)
+            const duration = 8000 + Math.random() * 12000;
+            
+            // Ligero movimiento lateral (drift)
+            const drift = -20 + Math.random() * 40; // -20px a +20px
+            
+            // Rotación suave
+            const rotation = -15 + Math.random() * 30; // -15deg a +15deg
+            
+            // Delay aleatorio para efecto escalonado
+            const delay = Math.random() * 5000;
+            
+            // Animación: subir desde abajo hacia arriba con ligero drift lateral
+            const animation = emoji.animate([
+                { 
+                    transform: `translate3d(0, 0, 0) rotate(0deg)`,
+                    opacity: 0.6 + Math.random() * 0.3
+                },
+                { 
+                    transform: `translate3d(${drift}px, -${window.innerHeight + 100}px, 0) rotate(${rotation}deg)`,
+                    opacity: 0.6 + Math.random() * 0.3
+                }
+            ], {
+                duration: duration,
+                iterations: Infinity,
+                delay: delay,
+                easing: 'linear'
+            });
+            
+            document.body.appendChild(emoji);
+            backgroundEmojis.push(emoji);
+        }
+
+        function createCelebrationEffects() {
+            // (Ya no confetti ni sparkles)
+            // ¡Las emojis de fondo siguen presentes!
+        }
+
+        // ========================================
+        // INICIAR LA APLICACIÓN
+        // ========================================
+        window.addEventListener('DOMContentLoaded', init);
+    </script>
+</body>
+</html>
